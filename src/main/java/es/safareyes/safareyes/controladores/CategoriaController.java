@@ -24,10 +24,12 @@ public class CategoriaController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Categoria> buscarCategoria(@PathVariable Integer id) {
+
         return categoriaRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
     @PostMapping
     public ResponseEntity<Categoria> crearCategoria(
             @RequestBody Categoria categoria) {
@@ -36,6 +38,11 @@ public class CategoriaController {
                 categoria.getNombre().isBlank()) {
 
             return ResponseEntity.badRequest().build();
+        }
+
+        if (categoriaRepository.existsByNombreIgnoreCase(categoria.getNombre())) {
+
+            return ResponseEntity.status(409).build();
         }
 
         Categoria nuevaCategoria = categoriaRepository.save(categoria);
