@@ -32,6 +32,12 @@ public class CategoriaController {
     public ResponseEntity<Categoria> crearCategoria(
             @RequestBody Categoria categoria) {
 
+        if (categoria.getNombre() == null ||
+                categoria.getNombre().isBlank()) {
+
+            return ResponseEntity.badRequest().build();
+        }
+
         Categoria nuevaCategoria = categoriaRepository.save(categoria);
 
         return ResponseEntity.status(201).body(nuevaCategoria);
