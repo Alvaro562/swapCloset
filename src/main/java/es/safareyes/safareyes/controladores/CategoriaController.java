@@ -23,7 +23,8 @@ public class CategoriaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Categoria> buscarCategoria(@PathVariable Integer id) {
+    public ResponseEntity<Categoria> buscarCategoria(
+            @PathVariable Integer id) {
 
         return categoriaRepository.findById(id)
                 .map(ResponseEntity::ok)
@@ -48,5 +49,38 @@ public class CategoriaController {
         Categoria nuevaCategoria = categoriaRepository.save(categoria);
 
         return ResponseEntity.status(201).body(nuevaCategoria);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Categoria> modificarCategoria(
+            @PathVariable Integer id,
+            @RequestBody Categoria categoria) {
+
+        if (categoria.getNombre() == null ||
+                categoria.getNombre().isBlank()) {
+
+            return ResponseEntity.badRequest().build();
+        }
+
+        return categoriaRepository.findById(id)
+                .map(categoriaExistente -> {
+
+                    if (!categoriaExistente.getNombre()
+                            .equalsIgnoreCase(categoria.getNombre()) &&
+                            categoriaRepository.existsByNombreIgnoreCase(
+                                    categoria.getNombre())) {
+
+                        return ResponseEntity.status(409)
+                                .<Categoria>build();
+                    }
+
+                    categoriaExistente.setNombre(categoria.getNombre());
+
+                    Categoria categoriaActualizada =
+                            categoriaRepository.save(categoriaExistente);
+
+                    return ResponseEntity.ok(categoriaActualizada);
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 }
