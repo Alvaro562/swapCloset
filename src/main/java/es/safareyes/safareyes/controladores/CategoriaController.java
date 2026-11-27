@@ -41,7 +41,8 @@ public class CategoriaController {
             return ResponseEntity.badRequest().build();
         }
 
-        if (categoriaRepository.existsByNombreIgnoreCase(categoria.getNombre())) {
+        if (categoriaRepository.existsByNombreIgnoreCase(
+                categoria.getNombre())) {
 
             return ResponseEntity.status(409).build();
         }
@@ -82,5 +83,14 @@ public class CategoriaController {
                     return ResponseEntity.ok(categoriaActualizada);
                 })
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarCategoria(
+            @PathVariable Integer id) {
+
+        categoriaRepository.deleteById(id);
+
+        return ResponseEntity.noContent().build();
     }
 }
