@@ -2,6 +2,7 @@ package es.safareyes.safareyes.controladores;
 
 import es.safareyes.safareyes.modelos.Categoria;
 import es.safareyes.safareyes.repositorios.iCategoriaRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,5 +20,12 @@ public class CategoriaController {
     @GetMapping
     public List<Categoria> listarCategorias() {
         return categoriaRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Categoria> buscarCategoria(@PathVariable Integer id) {
+        return categoriaRepository.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 }
