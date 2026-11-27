@@ -9,7 +9,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "valoraciones")
+@Table(name = "valoracion")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -22,11 +22,11 @@ public class Valoracion {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "id_perfil_creador")
+    @JoinColumn(name = "id_autor")
     private Perfil autor;
 
     @ManyToOne
-    @JoinColumn(name = "id_perfil_receptor")
+    @JoinColumn(name = "id_valorado")
     private Perfil valorado;
 
     @Column(name = "puntuacion")

@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
-@Table(name = "mensajes")
+@Table(name = "mensaje")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -22,10 +22,10 @@ public class Mensaje {
     @Column(name = "id_mensaje")
     private Integer id;
 
-    @Column(name = "id_perfil_emisor")
+    @Column(name = "id_emisor")
     private Integer idEmisor;
 
-    @Column(name = "id_perfil_receptor")
+    @Column(name = "id_receptor")
     private Integer idReceptor;
 
     @Column(name = "contenido", columnDefinition = "text")
@@ -36,4 +36,5 @@ public class Mensaje {
 
     @Column(name = "hora_envio")
     private LocalTime horaEnvio;
+
 }
