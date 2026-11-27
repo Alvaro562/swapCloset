@@ -89,6 +89,11 @@ public class CategoriaController {
     public ResponseEntity<Void> eliminarCategoria(
             @PathVariable Integer id) {
 
+        if (!categoriaRepository.existsById(id)) {
+
+            return ResponseEntity.notFound().build();
+        }
+
         categoriaRepository.deleteById(id);
 
         return ResponseEntity.noContent().build();
