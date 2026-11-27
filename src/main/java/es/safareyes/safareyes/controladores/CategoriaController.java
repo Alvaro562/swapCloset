@@ -28,4 +28,12 @@ public class CategoriaController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+    @PostMapping
+    public ResponseEntity<Categoria> crearCategoria(
+            @RequestBody Categoria categoria) {
+
+        Categoria nuevaCategoria = categoriaRepository.save(categoria);
+
+        return ResponseEntity.status(201).body(nuevaCategoria);
+    }
 }
