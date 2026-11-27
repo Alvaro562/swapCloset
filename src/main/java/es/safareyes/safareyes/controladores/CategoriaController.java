@@ -4,6 +4,7 @@ import es.safareyes.safareyes.modelos.Categoria;
 import es.safareyes.safareyes.repositorios.iCategoriaRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import es.safareyes.safareyes.repositorios.iPrendaRepository;
 
 import java.util.List;
 
@@ -12,9 +13,14 @@ import java.util.List;
 public class CategoriaController {
 
     private final iCategoriaRepository categoriaRepository;
+    private final iPrendaRepository prendaRepository;
 
-    public CategoriaController(iCategoriaRepository categoriaRepository) {
+    public CategoriaController(
+            iCategoriaRepository categoriaRepository,
+            iPrendaRepository prendaRepository) {
+
         this.categoriaRepository = categoriaRepository;
+        this.prendaRepository = prendaRepository;
     }
 
     @GetMapping
@@ -92,6 +98,11 @@ public class CategoriaController {
         if (!categoriaRepository.existsById(id)) {
 
             return ResponseEntity.notFound().build();
+        }
+
+        if (prendaRepository.existsByCategoria_Id(id)) {
+
+            return ResponseEntity.status(409).build();
         }
 
         categoriaRepository.deleteById(id);
