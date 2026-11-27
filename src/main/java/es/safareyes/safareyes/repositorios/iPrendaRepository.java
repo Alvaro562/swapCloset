@@ -12,12 +12,21 @@ import java.util.Optional;
 public interface iPrendaRepository extends JpaRepository<Prenda, Integer> {
 
     List<Prenda> findByPerfilId(Integer idPerfil);
+
     List<Prenda> findByCategoriaIdAndDisponibilidadTrue(Integer idCategoria);
+
     List<Prenda> findByTallaAndEstadoAndDisponibilidadTrue(String talla, String estado);
+
     List<Prenda> findByTituloContainingIgnoreCaseAndDisponibilidadTrue(String texto);
+
     List<Prenda> findByDisponibilidadTrueAndFechaPublicacionBetweenOrderByFechaPublicacionDesc(
             LocalDateTime desde, LocalDateTime hasta);
+
     List<Prenda> findTop5ByDisponibilidadTrueOrderByFechaPublicacionDesc();
+
     Optional<Prenda> findFirstByPerfilIdOrderByFechaPublicacionDesc(Integer idPerfil);
+
     long countByPerfilIdAndDisponibilidadTrue(Integer idPerfil);
+
+    boolean existsByCategoria_Id(Integer id);
 }
