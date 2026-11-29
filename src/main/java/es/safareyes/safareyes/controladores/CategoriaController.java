@@ -1,6 +1,7 @@
 package es.safareyes.safareyes.controladores;
 
 import es.safareyes.safareyes.dto.request.CategoriaRequest;
+import es.safareyes.safareyes.dto.response.CategoriaResponse;
 import es.safareyes.safareyes.modelos.Categoria;
 import es.safareyes.safareyes.repositorios.iCategoriaRepository;
 import es.safareyes.safareyes.repositorios.iPrendaRepository;
@@ -26,22 +27,26 @@ public class CategoriaController {
     }
 
     @GetMapping
-    public List<Categoria> listarCategorias() {
+    public List<CategoriaResponse> listarCategorias() {
 
-        return categoriaRepository.findAll();
+        return categoriaRepository.findAll()
+                .stream()
+                .map(this::convertirResponse)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Categoria> buscarCategoria(
+    public ResponseEntity<CategoriaResponse> buscarCategoria(
             @PathVariable Integer id) {
 
         return categoriaRepository.findById(id)
+                .map(this::convertirResponse)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<Categoria> crearCategoria(
+    public ResponseEntity<CategoriaResponse> crearCategoria(
             @Valid @RequestBody CategoriaRequest request) {
 
         if (categoriaRepository.existsByNombreIgnoreCase(
@@ -58,11 +63,11 @@ public class CategoriaController {
                 categoriaRepository.save(categoria);
 
         return ResponseEntity.status(201)
-                .body(nuevaCategoria);
+                .body(convertirResponse(nuevaCategoria));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Categoria> modificarCategoria(
+    public ResponseEntity<CategoriaResponse> modificarCategoria(
             @PathVariable Integer id,
             @Valid @RequestBody CategoriaRequest request) {
 
@@ -75,7 +80,7 @@ public class CategoriaController {
                                     request.nombre())) {
 
                         return ResponseEntity.status(409)
-                                .<Categoria>build();
+                                .<CategoriaResponse>build();
                     }
 
                     categoriaExistente.setNombre(
@@ -84,7 +89,8 @@ public class CategoriaController {
                     Categoria categoriaActualizada =
                             categoriaRepository.save(categoriaExistente);
 
-                    return ResponseEntity.ok(categoriaActualizada);
+                    return ResponseEntity.ok(
+                            convertirResponse(categoriaActualizada));
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -106,5 +112,14 @@ public class CategoriaController {
         categoriaRepository.deleteById(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    private CategoriaResponse convertirResponse(
+            Categoria categoria) {
+
+        return new CategoriaResponse(
+                categoria.getId(),
+                categoria.getNombre()
+        );
     }
 }

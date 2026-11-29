@@ -13,5 +13,7 @@ public interface iNotificacionRepository extends JpaRepository<Notificacion, Int
 
     List<Notificacion> findByIdPerfilAndLeidaFalseOrderByFechaDesc(Integer idPerfil);
     Page<Notificacion> findByIdPerfilAndLeida(Integer idPerfil, Boolean leida, Pageable pageable);
+    Page<Notificacion> findByIdPerfil(Integer idPerfil, Pageable pageable);
+    boolean existsByIdPerfilAndTipoAndIdRecurso(Integer idPerfil, String tipo, Integer idRecurso);
     long countByIdPerfilAndLeidaFalse(Integer idPerfil);
 }

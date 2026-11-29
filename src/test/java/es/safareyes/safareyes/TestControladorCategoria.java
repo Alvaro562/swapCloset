@@ -1,6 +1,7 @@
 package es.safareyes.safareyes;
 
 import es.safareyes.safareyes.controladores.CategoriaController;
+import es.safareyes.safareyes.dto.response.CategoriaResponse;
 import es.safareyes.safareyes.modelos.Categoria;
 import es.safareyes.safareyes.repositorios.iCategoriaRepository;
 import es.safareyes.safareyes.repositorios.iPrendaRepository;
@@ -25,7 +26,8 @@ public class TestControladorCategoria {
         CategoriaController controlador =
                 new CategoriaController(
                         categoriaRepository,
-                        prendaRepository);
+                        prendaRepository
+                );
 
         Categoria categoria = new Categoria();
 
@@ -35,13 +37,20 @@ public class TestControladorCategoria {
         when(categoriaRepository.findAll())
                 .thenReturn(List.of(categoria));
 
-        List<Categoria> resultado =
+        List<CategoriaResponse> resultado =
                 controlador.listarCategorias();
 
         assertEquals(1, resultado.size());
 
-        assertEquals("Camisetas y Tops",
-                resultado.get(0).getNombre());
+        assertEquals(
+                1,
+                resultado.get(0).id()
+        );
+
+        assertEquals(
+                "Camisetas y Tops",
+                resultado.get(0).nombre()
+        );
 
         verify(categoriaRepository).findAll();
     }

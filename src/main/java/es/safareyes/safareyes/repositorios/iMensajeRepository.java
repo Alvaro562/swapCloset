@@ -13,4 +13,5 @@ public interface iMensajeRepository extends JpaRepository<Mensaje, Integer> {
     List<Mensaje> findByIdEmisorAndIdReceptorOrderByFechaEnvioAscHoraEnvioAsc(Integer emisor, Integer receptor);
     List<Mensaje> findByIdEmisorOrIdReceptorOrderByFechaEnvioDescHoraEnvioDesc(Integer emisor, Integer receptor);
     Optional<Mensaje> findFirstByIdReceptorOrderByFechaEnvioDescHoraEnvioDesc(Integer idReceptor);
+    org.springframework.data.domain.Page<Mensaje> findBySolicitudIdOrderByFechaEnvioAscHoraEnvioAsc(Integer id, org.springframework.data.domain.Pageable pageable);
 }

@@ -12,9 +12,12 @@ import java.time.LocalDateTime;
 @Table(name = "valoracion")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 public class Valoracion {
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_solicitud")
+    private Solicitud solicitud;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,4 +40,12 @@ public class Valoracion {
 
     @Column(name = "fecha")
     private LocalDateTime fecha;
+    public Valoracion(Integer id, Perfil autor, Perfil valorado, Integer puntuacion, String comentario, LocalDateTime fecha) {
+        this.id = id;
+        this.autor = autor;
+        this.valorado = valorado;
+        this.puntuacion = puntuacion;
+        this.comentario = comentario;
+        this.fecha = fecha;
+    }
 }

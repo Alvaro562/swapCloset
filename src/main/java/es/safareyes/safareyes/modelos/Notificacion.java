@@ -35,4 +35,7 @@ public class Notificacion {
 
     @Column(name = "fecha")
     private LocalDateTime fecha;
+
+    @Column(name = "id_recurso")
+    private Integer idRecurso;
 }

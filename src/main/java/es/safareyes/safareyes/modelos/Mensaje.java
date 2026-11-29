@@ -13,7 +13,6 @@ import java.time.LocalTime;
 @Table(name = "mensaje")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 public class Mensaje {
 
@@ -36,5 +35,16 @@ public class Mensaje {
 
     @Column(name = "hora_envio")
     private LocalTime horaEnvio;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_solicitud")
+    private Solicitud solicitud;
 
+    public Mensaje(Integer id, Integer idEmisor, Integer idReceptor, String contenido, LocalDate fechaEnvio, LocalTime horaEnvio) {
+        this.id = id;
+        this.idEmisor = idEmisor;
+        this.idReceptor = idReceptor;
+        this.contenido = contenido;
+        this.fechaEnvio = fechaEnvio;
+        this.horaEnvio = horaEnvio;
+    }
 }
