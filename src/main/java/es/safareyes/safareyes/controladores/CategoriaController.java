@@ -1,10 +1,11 @@
 package es.safareyes.safareyes.controladores;
 
+import es.safareyes.safareyes.dto.request.CategoriaRequest;
 import es.safareyes.safareyes.modelos.Categoria;
 import es.safareyes.safareyes.repositorios.iCategoriaRepository;
+import es.safareyes.safareyes.repositorios.iPrendaRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import es.safareyes.safareyes.repositorios.iPrendaRepository;
 
 import java.util.List;
 
@@ -25,6 +26,7 @@ public class CategoriaController {
 
     @GetMapping
     public List<Categoria> listarCategorias() {
+
         return categoriaRepository.findAll();
     }
 
@@ -39,32 +41,38 @@ public class CategoriaController {
 
     @PostMapping
     public ResponseEntity<Categoria> crearCategoria(
-            @RequestBody Categoria categoria) {
+            @RequestBody CategoriaRequest request) {
 
-        if (categoria.getNombre() == null ||
-                categoria.getNombre().isBlank()) {
+        if (request.nombre() == null ||
+                request.nombre().isBlank()) {
 
             return ResponseEntity.badRequest().build();
         }
 
         if (categoriaRepository.existsByNombreIgnoreCase(
-                categoria.getNombre())) {
+                request.nombre())) {
 
             return ResponseEntity.status(409).build();
         }
 
-        Categoria nuevaCategoria = categoriaRepository.save(categoria);
+        Categoria categoria = new Categoria();
 
-        return ResponseEntity.status(201).body(nuevaCategoria);
+        categoria.setNombre(request.nombre());
+
+        Categoria nuevaCategoria =
+                categoriaRepository.save(categoria);
+
+        return ResponseEntity.status(201)
+                .body(nuevaCategoria);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Categoria> modificarCategoria(
             @PathVariable Integer id,
-            @RequestBody Categoria categoria) {
+            @RequestBody CategoriaRequest request) {
 
-        if (categoria.getNombre() == null ||
-                categoria.getNombre().isBlank()) {
+        if (request.nombre() == null ||
+                request.nombre().isBlank()) {
 
             return ResponseEntity.badRequest().build();
         }
@@ -73,15 +81,16 @@ public class CategoriaController {
                 .map(categoriaExistente -> {
 
                     if (!categoriaExistente.getNombre()
-                            .equalsIgnoreCase(categoria.getNombre()) &&
+                            .equalsIgnoreCase(request.nombre()) &&
                             categoriaRepository.existsByNombreIgnoreCase(
-                                    categoria.getNombre())) {
+                                    request.nombre())) {
 
                         return ResponseEntity.status(409)
                                 .<Categoria>build();
                     }
 
-                    categoriaExistente.setNombre(categoria.getNombre());
+                    categoriaExistente.setNombre(
+                            request.nombre());
 
                     Categoria categoriaActualizada =
                             categoriaRepository.save(categoriaExistente);
