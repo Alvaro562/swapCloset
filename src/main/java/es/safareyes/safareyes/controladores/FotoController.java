@@ -9,11 +9,14 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.net.URI;
 
+@io.swagger.v3.oas.annotations.tags.Tag(name="Foto")
 @RestController
 @RequestMapping("/api/v1")
 @RequiredArgsConstructor
 public class FotoController {
     private final FotoService fotoService;
+
+    @io.swagger.v3.oas.annotations.Operation(summary="Crear foto")
 
     @PostMapping(value = "/prendas/{id}/fotos", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<FotoResponse> subir(@PathVariable Integer id,
@@ -21,6 +24,8 @@ public class FotoController {
         FotoResponse foto = fotoService.subir(id, Integer.valueOf(identidad), archivo);
         return ResponseEntity.created(URI.create(foto.url())).body(foto);
     }
+
+    @io.swagger.v3.oas.annotations.Operation(summary="Consultar foto")
 
     @GetMapping("/fotos/{id}")
     public ResponseEntity<Resource> descargar(@PathVariable Integer id) {

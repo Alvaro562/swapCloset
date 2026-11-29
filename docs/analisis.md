@@ -1,0 +1,2 @@
+# Analisis funcional
+SwapCloset permite reutilizar ropa entre usuarios mediante prestamos e intercambios. Los actores son usuario, moderador y administrador. El usuario gestiona sus prendas y perfil, solicita prendas ajenas, conversa y valora; los roles de gestion consultan informes y moderan. Las reglas de negocio se concentran en servicios. El modelo E/R simplificado esta en README y el esquema fisico en sql/schema.sql. El estado actual y sus limitaciones se documentan en README; no se declara cobertura completa de todas las reglas del enunciado.

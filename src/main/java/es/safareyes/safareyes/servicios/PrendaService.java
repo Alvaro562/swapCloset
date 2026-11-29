@@ -21,6 +21,7 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class PrendaService {
 
+    private final es.safareyes.safareyes.mappers.PrendaMapper mapper;
     private final iUsuarioRepository usuarios;
     private final iPrendaRepository prendaRepository;
     private final iPerfilRepository perfilRepository;
@@ -114,23 +115,10 @@ public class PrendaService {
         }
         prenda.setCategoria(categoriaRepository.findById(request.idCategoria())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)));
-        prenda.setTitulo(request.titulo());
-        prenda.setDescripcion(request.descripcion());
-        prenda.setMarca(request.marca());
-        prenda.setTalla(request.talla());
-        prenda.setEstado(request.estado());
-        prenda.setPermitePrestamo(request.permitePrestamo());
-        prenda.setPermiteIntercambio(request.permiteIntercambio());
+        mapper.actualizar(request, prenda);
     }
 
     private PrendaResponse convertirResponse(Prenda prenda) {
-        List<Integer> fotos = prenda.getFotos() == null ? List.of() :
-                prenda.getFotos().stream().map(Foto::getId).toList();
-        return new PrendaResponse(prenda.getId(), prenda.getPerfil().getId(),
-                prenda.getCategoria().getId(), prenda.getTitulo(),
-                prenda.getDescripcion(), prenda.getMarca(), prenda.getTalla(),
-                prenda.getEstado(), prenda.getDisponibilidad(),
-                prenda.getPermitePrestamo(), prenda.getPermiteIntercambio(),
-                prenda.getFechaPublicacion(), fotos);
+        return mapper.convertir(prenda);
     }
 }

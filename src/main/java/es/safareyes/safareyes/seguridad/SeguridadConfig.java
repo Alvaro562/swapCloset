@@ -34,6 +34,7 @@ public class SeguridadConfig {
         return http.csrf(c -> c.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
+                .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.POST,"/api/v1/auth/login","/api/v1/auth/registro").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/v1/prendas","/api/v1/prendas/*","/api/v1/fotos/*","/api/categorias","/api/categorias/*","/api/v1/categorias","/api/v1/categorias/*").permitAll()
                 .requestMatchers("/api/v1/informes/**").hasAnyRole("ADMIN","MODERADOR")

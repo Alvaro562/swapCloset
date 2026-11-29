@@ -225,3 +225,6 @@ SELECT pg_catalog.setval('"SwapCloset".valoracion_id_valoracion_seq', 12, true);
 
 
 UPDATE "SwapCloset".usuario SET contrasena = public.crypt('DemoSwap2026!', public.gen_salt('bf', 10));
+
+-- Cuenta de demostracion utilizada en Postman.
+UPDATE "SwapCloset".usuario SET contrasena = public.crypt('SwapCloset2026!', public.gen_salt('bf', 10)) WHERE username = 'anagarcia';

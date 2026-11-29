@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@io.swagger.v3.oas.annotations.tags.Tag(name="Categoria")
 @RestController
 @RequestMapping("/api/categorias")
 public class CategoriaController {
@@ -26,6 +27,8 @@ public class CategoriaController {
         this.prendaRepository = prendaRepository;
     }
 
+    @io.swagger.v3.oas.annotations.Operation(summary="Consultar categoria")
+
     @GetMapping
     public List<CategoriaResponse> listarCategorias() {
 
@@ -34,6 +37,8 @@ public class CategoriaController {
                 .map(this::convertirResponse)
                 .toList();
     }
+
+    @io.swagger.v3.oas.annotations.Operation(summary="Consultar categoria")
 
     @GetMapping("/{id}")
     public ResponseEntity<CategoriaResponse> buscarCategoria(
@@ -44,6 +49,8 @@ public class CategoriaController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @io.swagger.v3.oas.annotations.Operation(summary="Crear categoria")
 
     @PostMapping
     public ResponseEntity<CategoriaResponse> crearCategoria(
@@ -65,6 +72,8 @@ public class CategoriaController {
         return ResponseEntity.status(201)
                 .body(convertirResponse(nuevaCategoria));
     }
+
+    @io.swagger.v3.oas.annotations.Operation(summary="Actualizar categoria")
 
     @PutMapping("/{id}")
     public ResponseEntity<CategoriaResponse> modificarCategoria(
@@ -94,6 +103,8 @@ public class CategoriaController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @io.swagger.v3.oas.annotations.Operation(summary="Eliminar categoria")
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminarCategoria(
