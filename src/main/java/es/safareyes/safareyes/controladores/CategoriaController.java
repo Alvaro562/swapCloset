@@ -4,6 +4,7 @@ import es.safareyes.safareyes.dto.request.CategoriaRequest;
 import es.safareyes.safareyes.modelos.Categoria;
 import es.safareyes.safareyes.repositorios.iCategoriaRepository;
 import es.safareyes.safareyes.repositorios.iPrendaRepository;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -41,13 +42,7 @@ public class CategoriaController {
 
     @PostMapping
     public ResponseEntity<Categoria> crearCategoria(
-            @RequestBody CategoriaRequest request) {
-
-        if (request.nombre() == null ||
-                request.nombre().isBlank()) {
-
-            return ResponseEntity.badRequest().build();
-        }
+            @Valid @RequestBody CategoriaRequest request) {
 
         if (categoriaRepository.existsByNombreIgnoreCase(
                 request.nombre())) {
@@ -69,13 +64,7 @@ public class CategoriaController {
     @PutMapping("/{id}")
     public ResponseEntity<Categoria> modificarCategoria(
             @PathVariable Integer id,
-            @RequestBody CategoriaRequest request) {
-
-        if (request.nombre() == null ||
-                request.nombre().isBlank()) {
-
-            return ResponseEntity.badRequest().build();
-        }
+            @Valid @RequestBody CategoriaRequest request) {
 
         return categoriaRepository.findById(id)
                 .map(categoriaExistente -> {
